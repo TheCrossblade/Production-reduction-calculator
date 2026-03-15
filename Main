@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html>
+<body>
+
+<h1>Production reduction calculator</h1>
+
+<input id="production_time" type="text">
+<span id="building_selects" ></span>
+<span id="production_selects" ></span>
+<span id="craftables_selects" ></span>
+<span id="boosts_checkboxes" style="display: inline-block;" ></span>
+<span id="item_boosts_checkboxes" style="display: inline-block;" ></span>
+
+<button type="button" onclick="calculate()">Calculate</button>
+<div id="final_time">0h</div>
+
+<span id="sorted_buildings" class="hidden" style="display:none">airship,Airship,ahut,Alchemist's Hut,bridge,Bridge,caravan,Caravan,chicken,Chicken Coop,bonsai,Coffee Bonsai,dairy,Dairy Farm,dungeon,Dungeon,fermentory,Fermentory,field,Field,food,Food Stall,furnace,Furnace,garden,Garden,gong,Gong,guild,Guild,lab,Laboratory,lumber,Lumber Mill,onsen,Onsen,outpost,Outpost,pagoda,Pagoda,pier,Pier,rock,Rock Garden,ship,Ship,shop,Shop,smithy,Smithy,tailor,Tailor,train,Train,station,Train Station,warehouse,Warehouse,windmill,Windmill,workshop,Workshop</span>
+
+<span id="production" class="hidden" style="display:none">workshop,Fan,10,600,workshop,Arrows,10,600,workshop,Boomerang,20,360,workshop,Mortar,8,3600,workshop,Battering ram,4,10800,workshop,Throwing net,10,1200,workshop,Mechanism,10,3600,workshop,Mechanical spider,4,7200,workshop,Steamobile,4,14400,workshop,Zen fountain,8,7200,workshop,Shield for a hero lvl. 1,3,1800,workshop,Shield for a hero lvl. 2,3,2700,workshop,Shield for a hero lvl. 3,3,3600,workshop,Shield for a hero lvl. 4,3,7200,workshop,Shield for a hero lvl. 4+,3,7200,smithy,Shuriken,10,600,smithy,Spikes,10,300,smithy,Katana,10,1800,smithy,Throwing knife,10,1200,smithy,Gears,10,3600,smithy,Treasure,10,3600,smithy,Sword for a hero lvl. 1,3,1800,smithy,Sword for a hero lvl. 2,3,2700,smithy,Sword for a hero lvl. 3,3,3600,smithy,Sword for a hero lvl. 4,3,7200,smithy,Sword for a hero lvl. 4+,3,7200,furnace,Steel,10,3600,furnace,Steel,10,3600,furnace,Meteoric Steel,8,7200,furnace,Titanium parts,8,7200,furnace,Glass,20,3600,furnace,Gold ingot,20,900,furnace,Gold ingot,20,900,furnace,Gold ingot,20,1800,lumber,Wooden beam,10,1800,lumber,Wooden beam,10,1800,lumber,Wooden plank,10,3600,food,Onigiri,20,600,food,Flatbread,20,600,food,Cherry bun,20,900,food,Muffin,20,900,food,Mushroom rice,20,900,food,Fried eggs,20,600,food,Sushi,20,600,food,Sushi,20,600,food,Ramen,10,1200,food,Ramen,10,1200,food,Curry,10,1800,food,Porcini pasta,10,1200,food,Date cake,5,2400,food,Baklava,5,900,food,Poke,10,1200,food,Marinated eggs,10,2400,food,Teriyaki salmon,10,1800,food,Inarizushi,10,1200,food,Cup of coffee,10,900,food,Smoothie,10,900,food,Smoothie #2,10,900,food,Jam,10,1200,food,Mayonnaise,10,1200,food,Mandra-Cola,10,900,food,Coffee ice cream,10,1200,food,Pizza Diavola,5,2400,food,Miso soup,10,900,tailor,Kimono,5,900,tailor,Ninja suit,5,1200,tailor,Samurai armor,5,1800,tailor,Ariadne's thread,10,1200,tailor,Bedroll,5,1800,tailor,Salamander velour,10,3600,tailor,Armor for a hero lvl. 1,3,1800,tailor,Armor for a hero lvl. 2,3,2700,tailor,Armor for a hero lvl. 3,3,3600,tailor,Armor for a hero lvl. 4,3,7200,tailor,Armor for a hero lvl. 4+,3,7200,ahut,Charcoal,40,300,ahut,Gunpowder,40,600,ahut,Petard,10,900,ahut,Bomb,10,1800,ahut,Firework,3,10800,ahut,Elixir of insight,4,1800,ahut,Greek grenade,3,1800,ahut,Madness grenade,3,1800,ahut,Synthetic fertilizer,40,900,ahut,Balm,3,1800,ahut,Mercury,12,3600,ahut,Gold ingot,20,2400,ahut,Potion of healing,3,1800,ahut,Potion of healing lvl. 2,3,1800,ahut,Potion of energy,3,1800,ahut,Potion of mental power,6,1200,ahut,Potion "Berserker rage",3,1800,ahut,Potion "Ambrosia",3,1800,field,Rice,4,27000,field,Wheat,4,27000,field,Soybean,4,27000,windmill,Flour,10,1800,windmill,Flour,10,1800,dairy,Milk,1,86400,dairy,Milk,1,86400,dairy,Milk,1,86400,dairy,Milk,1,86400,dairy,Soft cheese,1,82800,chicken,Egg,4,21600,chicken,Egg,8,21600,dungeon,Vintage cheese,1,169200,fermentory,Natto,6,7200,fermentory,Tofu,6,7200,fermentory,Yuba,6,7200,fermentory,Koji,4,10800,fermentory,Amazake,1,43200,fermentory,Soy sauce,2,41400,fermentory,Miso paste,1,82800,lab,Blueprint,6,18000,lab,Blueprint,6,18000,lab,Blueprint,3,36000,lab,Floppy disk,6,14400,lab,Floppy disk,6,14400,lab,Floppy disk,6,14400,lab,Experiments,1,82800,pagoda,Experience,20,0,bonsai,Coffee beans,1,43200,bonsai,Coffee beans,1,43200,onsen,Chemicals,1,21600,garden,Wood,1,21600,garden,Wood,1,21600,garden,Wood,1,21600,rock,Stone,1,21600,rock,Stone,1,21600,rock,Stone,1,21600,outpost,Dinar,1,43200,outpost,Dinar,1,43200,outpost,Dinar,1,43200,lab,Punched card,1,20700,lab,Punched card,1,20700,lab,Punched card,1,20700,lab,Punched card,1,20700,lab,Floppy disk,1,41400,ship,Ship mission lvl. 1,1,21600,ship,Ship mission lvl. 2,1,43200,ship,Ship mission lvl. 3,1,86400,ship,Spicy Odyssey,1,172800,ship,Treasure Island,1,172800,ship,New York,1,172800,caravan,Beijing,1,36000,caravan,Xian,1,43200,caravan,Delhi,1,57600,caravan,Baghdad,1,64800,caravan,Cairo,1,72000,caravan,Athens,1,86400,caravan,Rome,1,108000,caravan,Kyiv,1,129600,airship,London,1,64800,airship,Reykjavik,1,86400,airship,Mexico City,1,108000,airship,New York,1,129600,airship,Melbourne,1,129600,airship,Paris,1,108000,train,Nagasaki,1,36000,train,Osaka,1,50400,train,Wakayama,1,57600,train,Kyoto,1,64800,train,Tokio,1,86400,train,Fukushima,1,100800,train,Aomori,1,108000,train,Sapporo,1,129600</span>
+
+<span id="boosts" class="hidden" style="display:none">garden,Gardener lvl. 1,10,bonsai,Gardener lvl. 1,10,garden,Gardener lvl. 2,20,bonsai,Gardener lvl. 2,20,rock,Rock Garden Contemplator lvl. 1,10,onsen,Rock Garden Contemplator lvl. 1,10,rock,Rock Garden Contemplator lvl. 2,20,onsen,Rock Garden Contemplator lvl. 2,20,lumber,Carpenter lvl. 1,10,lumber,Carpenter lvl. 2,20,lumber,Carpenter lvl. 3,30,furnace,Metallurgist lvl. 1,10,furnace,Metallurgist lvl. 2,20,furnace,Metallurgist lvl. 3,30,workshop,Mechanic lvl. 1,10,workshop,Mechanic lvl. 2,20,workshop,Mechanic lvl. 3,30,smithy,Blacksmith lvl. 1,10,smithy,Blacksmith lvl. 2,20,smithy,Blacksmith lvl. 3,30,ahut,Alchemist lvl. 1,10,ahut,Alchemist lvl. 2,20,ahut,Alchemist lvl. 3,30,ship,Boatswain lvl. 1,10,ship,Boatswain lvl. 2,20,caravan,Cameleer lvl. 1,10,caravan,Cameleer lvl. 2,20,airship,Aeronaut lvl. 1,10,airship,Aeronaut lvl. 2,20,train,Compound engine,10,train,Automatic lubricator,10,train,Titanium components,5,train,Onboard computer,5,ship,Barometer,5,caravan,Barometer,5,airship,Barometer,5,field,RFD lvl. 1,1,field,RFD lvl. 2,2,field,RFD lvl. 3,3,field,RFD lvl. 4,4,field,RFD lvl. 5,5,field,RFD lvl. 6,6,field,RFD lvl. 7,7,field,RFD lvl. 8,8,field,RFD lvl. 9,9,field,RFD lvl. 10,10,chicken,RCC lvl. 1,1,chicken,RCC lvl. 2,2,chicken,RCC lvl. 3,3,chicken,RCC lvl. 4,4,chicken,RCC lvl. 5,5,chicken,RCC lvl. 6,6,chicken,RCC lvl. 7,7,chicken,RCC lvl. 8,8,chicken,RCC lvl. 9,9,chicken,RCC lvl. 10,10,dairy,RCC lvl. 1,1,dairy,RCC lvl. 2,2,dairy,RCC lvl. 3,3,dairy,RCC lvl. 4,4,dairy,RCC lvl. 5,5,dairy,RCC lvl. 6,6,dairy,RCC lvl. 7,7,dairy,RCC lvl. 8,8,dairy,RCC lvl. 9,9,dairy,RCC lvl. 10,10,garden,RGC lvl. 1,1,garden,RGC lvl. 2,2,garden,RGC lvl. 3,3,garden,RGC lvl. 4,4,garden,RGC lvl. 5,5,garden,RGC lvl. 6,6,garden,RGC lvl. 7,7,garden,RGC lvl. 8,8,garden,RGC lvl. 9,9,garden,RGC lvl. 10,10,bonsai,RGC lvl. 1,1,bonsai,RGC lvl. 2,2,bonsai,RGC lvl. 3,3,bonsai,RGC lvl. 4,4,bonsai,RGC lvl. 5,5,bonsai,RGC lvl. 6,6,bonsai,RGC lvl. 7,7,bonsai,RGC lvl. 8,8,bonsai,RGC lvl. 9,9,bonsai,RGC lvl. 10,10,rock,RRO lvl. 1,1,rock,RRO lvl. 2,2,rock,RRO lvl. 3,3,rock,RRO lvl. 4,4,rock,RRO lvl. 5,5,rock,RRO lvl. 6,6,rock,RRO lvl. 7,7,rock,RRO lvl. 8,8,rock,RRO lvl. 9,9,rock,RRO lvl. 10,10,onsen,RRO lvl. 1,1,onsen,RRO lvl. 2,2,onsen,RRO lvl. 3,3,onsen,RRO lvl. 4,4,onsen,RRO lvl. 5,5,onsen,RRO lvl. 6,6,onsen,RRO lvl. 7,7,onsen,RRO lvl. 8,8,onsen,RRO lvl. 9,9,onsen,RRO lvl. 10,10,workshop,RWS lvl. 1,1,workshop,RWS lvl. 2,2,workshop,RWS lvl. 3,3,workshop,RWS lvl. 4,4,workshop,RWS lvl. 5,5,workshop,RWS lvl. 6,6,workshop,RWS lvl. 7,7,workshop,RWS lvl. 8,8,workshop,RWS lvl. 9,9,workshop,RWS lvl. 10,10,ahut,RAH lvl. 1,1,ahut,RAH lvl. 2,2,ahut,RAH lvl. 3,3,ahut,RAH lvl. 4,4,ahut,RAH lvl. 5,5,ahut,RAH lvl. 6,6,ahut,RAH lvl. 7,7,ahut,RAH lvl. 8,8,ahut,RAH lvl. 9,9,ahut,RAH lvl. 10,10,ship,RSH lvl. 1,1,ship,RSH lvl. 2,2,ship,RSH lvl. 3,3,ship,RSH lvl. 4,4,ship,RSH lvl. 5,5,ship,RSH lvl. 6,6,ship,RSH lvl. 7,7,ship,RSH lvl. 8,8,ship,RSH lvl. 9,9,ship,RSH lvl. 10,10,caravan,RCV lvl. 1,1,caravan,RCV lvl. 2,2,caravan,RCV lvl. 3,3,caravan,RCV lvl. 4,4,caravan,RCV lvl. 5,5,caravan,RCV lvl. 6,6,caravan,RCV lvl. 7,7,caravan,RCV lvl. 8,8,caravan,RCV lvl. 9,9,caravan,RCV lvl. 10,10,airship,RZP lvl. 1,1,airship,RZP lvl. 2,2,airship,RZP lvl. 3,3,airship,RZP lvl. 4,4,airship,RZP lvl. 5,5,airship,RZP lvl. 6,6,airship,RZP lvl. 7,7,airship,RZP lvl. 8,8,airship,RZP lvl. 9,9,airship,RZP lvl. 10,10,train,RSL lvl. 1,1,train,RSL lvl. 2,2,train,RSL lvl. 3,3,train,RSL lvl. 4,4,train,RSL lvl. 5,5,train,RSL lvl. 6,6,train,RSL lvl. 7,7,train,RSL lvl. 8,8,train,RSL lvl. 9,9,train,RSL lvl. 10,10</span>
+
+<span id="item_boosts" class="hidden" style="display:none">ahut,Soy sauce,20,24,bonsai,Soy sauce,20,24,onsen,Soy sauce,20,24,workshop,Soy sauce,20,24,smithy,Soy sauce,20,24,furnace,Soy sauce,20,24,food,Soy sauce,20,24,lumber,Soy sauce,20,24,garden,Soy sauce,20,24,rock,Soy sauce,20,24,outpost,Soy sauce,20,24,caravan,Soy sauce,20,24,tailor,Soy sauce,20,24,ship,Soy sauce,20,24,windmill,Soy sauce,20,24,airship,Soy sauce,20,24,chicken,Soy sauce,20,24,train,Soy sauce,20,24,dairy,Soy sauce,20,24,fermentory,Soy sauce,20,24,lab,Soy sauce,20,24,ahut,Dates,20,18,bonsai,Dates,20,18,onsen,Dates,20,18,workshop,Dates,20,18,smithy,Dates,20,18,furnace,Dates,20,18,food,Dates,20,18,lumber,Dates,20,18,garden,Dates,20,18,rock,Dates,20,18,outpost,Dates,20,18,caravan,Dates,20,18,tailor,Dates,20,18,ship,Dates,20,18,windmill,Dates,20,18,airship,Dates,20,18,chicken,Dates,20,18,train,Dates,20,18,dairy,Dates,20,18,fermentory,Dates,20,18,lab,Dates,20,18,ahut,Honey,20,36,bonsai,Honey,20,36,onsen,Honey,20,36,workshop,Honey,20,36,smithy,Honey,20,36,furnace,Honey,20,36,food,Honey,20,36,lumber,Honey,20,36,garden,Honey,20,36,rock,Honey,20,36,outpost,Honey,20,36,caravan,Honey,20,36,tailor,Honey,20,36,ship,Honey,20,36,windmill,Honey,20,36,airship,Honey,20,36,chicken,Honey,20,36,train,Honey,20,36,dairy,Honey,20,36,fermentory,Honey,20,36,lab,Honey,20,36,ahut,Olive oil,20,24,bonsai,Olive oil,20,24,onsen,Olive oil,20,24,workshop,Olive oil,20,24,smithy,Olive oil,20,24,furnace,Olive oil,20,24,food,Olive oil,20,24,lumber,Olive oil,20,24,garden,Olive oil,20,24,rock,Olive oil,20,24,outpost,Olive oil,20,24,caravan,Olive oil,20,24,tailor,Olive oil,20,24,ship,Olive oil,20,24,windmill,Olive oil,20,24,airship,Olive oil,20,24,chicken,Olive oil,20,24,train,Olive oil,20,24,dairy,Olive oil,20,24,fermentory,Olive oil,20,24,lab,Olive oil,20,24,ahut,Jam,20,36,bonsai,Jam,20,36,onsen,Jam,20,36,workshop,Jam,20,36,smithy,Jam,20,36,furnace,Jam,20,36,food,Jam,20,36,lumber,Jam,20,36,garden,Jam,20,36,rock,Jam,20,36,outpost,Jam,20,36,caravan,Jam,20,36,tailor,Jam,20,36,ship,Jam,20,36,windmill,Jam,20,36,airship,Jam,20,36,chicken,Jam,20,36,train,Jam,20,36,dairy,Jam,20,36,fermentory,Jam,20,36,lab,Jam,20,36,field,Chemicals,20,6,field,Synthetic fertilizer,20,24,ahut,Mayonnaise,20,72,bonsai,Mayonnaise,20,72,onsen,Mayonnaise,20,72,workshop,Mayonnaise,20,72,smithy,Mayonnaise,20,72,furnace,Mayonnaise,20,72,food,Mayonnaise,20,72,lumber,Mayonnaise,20,72,garden,Mayonnaise,20,72,rock,Mayonnaise,20,72,outpost,Mayonnaise,20,72,caravan,Mayonnaise,20,72,tailor,Mayonnaise,20,72,ship,Mayonnaise,20,72,windmill,Mayonnaise,20,72,airship,Mayonnaise,20,72,chicken,Mayonnaise,20,72,train,Mayonnaise,20,72,dairy,Mayonnaise,20,72,fermentory,Mayonnaise,20,72,lab,Mayonnaise,20,72</span>
+
+<script>
+function building_drop_down_list () {
+	var buildings = document.getElementById("sorted_buildings").innerHTML.split(',');
+	var production = document.getElementById("production").innerHTML.split(',');
+	var building_select = document.createElement('select');
+	building_select.id = "building_select";
+	building_select.addEventListener("change", production_drop_down_list);
+	building_select.addEventListener("change", craftables_drop_down_list);
+	building_select.addEventListener("change", make_checkboxes_boosts);
+	building_select.addEventListener("change", make_checkboxes_for_item_boosts);
+	for (var b = 1; b < buildings.length; b+=2) {
+		//Only includes buildings that have a production.
+		if (production.includes(buildings[b-1])) {
+        	var opt = document.createElement('option');
+        	opt.value = buildings[b-1];
+        	opt.innerHTML = buildings[b];
+        	building_select.appendChild(opt);
+		}
+    }
+    document.getElementById("building_selects").appendChild(building_select); 
+}
+building_drop_down_list ();
+
+function production_drop_down_list () {
+    var remove_old_production_drop_down_list = document.getElementById('production_select');
+    if (typeof(remove_old_production_drop_down_list) != 'undefined' && remove_old_production_drop_down_list != null) {
+    	remove_old_production_drop_down_list.remove();
+	}
+	var building = document.getElementById("building_select").value;
+	var production = document.getElementById("production").innerHTML.split(',');
+	var production_select = document.createElement('select');
+	production_select.id = "production_select";
+	production_select.addEventListener("change", craftables_drop_down_list);
+	var same_product = "";
+	for (var p = 0; p < production.length; p+=4) {
+		if (production[p] == building && same_product != production[p+1]) {
+        	var opt = document.createElement('option');
+        	opt.value = production[p+1];
+        	opt.innerHTML = production[p+1];
+			production_select.appendChild(opt);
+			same_product =  production[p+1];
+		}
+    }
+    document.getElementById("production_selects").appendChild(production_select); 
+}
+production_drop_down_list ();
+
+function craftables_drop_down_list () {
+    var remove_old_craftables_drop_down_list = document.getElementById('craftables_select');
+    if (typeof(remove_old_craftables_drop_down_list) != 'undefined' && remove_old_craftables_drop_down_list != null) {
+    	remove_old_craftables_drop_down_list.remove();}
+    var building = document.getElementById("building_select").value;
+    var production_value = document.getElementById("production_select").value;
+    var production_list = document.getElementById("production").innerHTML.split(',');
+    var craftables_select = document.createElement('select');
+    craftables_select.id = "craftables_select";
+    craftables_select.addEventListener("change", set_production_time);
+	var same_craftable_amount = "";
+    for (var p = 0; p < production_list.length; p+=4) {
+		if (production_list[p] == building && production_list[p+1] == production_value && same_craftable_amount != production_list[p+2]) {
+			for (var limit = 1; limit <= production_list[p+2]; limit++) {
+        		var opt = document.createElement('option');
+        		opt.value = limit + "," + production_list[p+3];
+        		opt.innerHTML = limit;
+				if (limit == production_list[p+2]) {opt.selected = 'true';} //Selects the last option.
+				craftables_select.appendChild(opt);
+			}
+			same_craftable_amount = production_list[p+2];
+		}
+    }
+    document.getElementById("craftables_selects").appendChild(craftables_select);
+	set_production_time ();
+}
+craftables_drop_down_list ();
+
+function set_production_time () {
+	var building = document.getElementById("building_select").value;
+	var production = document.getElementById("production_select").value;
+	var craftable_at_once = document.getElementById("craftables_select").value.split(',');
+	document.getElementById("production_time").value = craftable_at_once[0]*craftable_at_once[1];
+}
+
+function make_checkboxes_boosts () {
+	var remove_old_checkboxes_boosts = document.getElementById('checkboxes_boosts_id');
+    if (typeof(remove_old_checkboxes_boosts) != 'undefined' && remove_old_checkboxes_boosts != null) {
+    	remove_old_checkboxes_boosts.remove();}
+	var checkboxes_boosts_span = document.createElement('span');
+    checkboxes_boosts_span.id = "checkboxes_boosts_id";
+	var boosts = document.getElementById("boosts").innerHTML.split(',');
+	var building = document.getElementById("building_select").value;
+	var split_boost = "";
+	var checkboxes_boosts_span_split = document.createElement('span');
+	checkboxes_boosts_span_split.style = "display: inline-block;";
+	for (var b = 0; b < boosts.length; b+=3) {
+		if (boosts[b] == building) {
+			// The last character (or 2) are levels (and are different).
+			if (split_boost != boosts[b+1].substring(0,6) ) {
+				checkboxes_boosts_span_split = document.createElement('span');
+				checkboxes_boosts_span_split.style = "display: inline-block;";
+				split_boost = boosts[b+1].substring(0,6);
+			}
+		
+			var boost_checkbox = document.createElement('input');
+			boost_checkbox.type = "checkbox";
+			boost_checkbox.value = boosts[b+2];
+			boost_checkbox.addEventListener("click", function () { check_lower_checkboxes(this); });
+			checkboxes_boosts_span_split.appendChild(boost_checkbox);
+			var boost_checkbox_label = document.createElement('label');
+			boost_checkbox_label.innerHTML = boosts[b+1];
+			boost_checkbox_label.appendChild(document.createElement('br'));
+			checkboxes_boosts_span_split.appendChild(boost_checkbox_label);
+			checkboxes_boosts_span.appendChild(checkboxes_boosts_span_split);
+		}
+	}
+	document.getElementById("boosts_checkboxes").appendChild(checkboxes_boosts_span);
+}
+make_checkboxes_boosts ();
+
+function check_lower_checkboxes (input_element) {
+	var checkboxes_span = input_element.parentElement.getElementsByTagName('input');
+	var box_value = Number(input_element.value);
+	for (var i = 0; i < checkboxes_span.length; i++ ) {
+		if (checkboxes_span[i].value <= box_value && input_element.checked == true) {
+			checkboxes_span[i].checked = true;
+		} else {
+			checkboxes_span[i].checked = false;
+		}
+	}
+}
+
+function make_checkboxes_for_item_boosts () {
+	var remove_old_checkboxes_item_boosts = document.getElementById('item_boosts_checkboxes_id');
+    if (typeof(remove_old_checkboxes_item_boosts) != 'undefined' && remove_old_checkboxes_item_boosts != null) {
+    	remove_old_checkboxes_item_boosts.remove();}
+	var checkboxes_item_boosts_span = document.createElement('span');
+    checkboxes_item_boosts_span.id = "item_boosts_checkboxes_id";
+	var item_boosts = document.getElementById("item_boosts").innerHTML.split(',');
+	// ahut,Soy sauce,20,24,bonsai,Soy sauce,20,24
+	var building = document.getElementById("building_select").value;
+	
+	for (var i = 0; i < item_boosts.length; i+=4 ) {
+		if (item_boosts[i] == building) {
+			var item_boost_checkbox = document.createElement('input');
+			item_boost_checkbox.type = "checkbox";
+			item_boost_checkbox.value = item_boosts[i+1]+','+item_boosts[i+2]+','+item_boosts[i+3];
+			item_boost_checkbox.addEventListener("click", function () { unique_check_checkboxes(this); });
+			checkboxes_item_boosts_span.appendChild(item_boost_checkbox);
+			var item_boost_checkbox_label = document.createElement('label');
+			item_boost_checkbox_label.innerHTML = item_boosts[i+1] + ' (' + item_boosts[i+3] + 'h)';
+			item_boost_checkbox_label.appendChild(document.createElement('br'));
+			checkboxes_item_boosts_span.appendChild(item_boost_checkbox_label);
+		}
+	}
+	document.getElementById('item_boosts_checkboxes').appendChild(checkboxes_item_boosts_span);
+}
+make_checkboxes_for_item_boosts ();
+
+function unique_check_checkboxes (input_element) {
+	var checkboxes_span = input_element.parentElement.getElementsByTagName('input');
+	var box_value = input_element.value;
+	for (var i = 0; i < checkboxes_span.length; i++ ) {
+		if (checkboxes_span[i].value == box_value && input_element.checked == true) {
+			checkboxes_span[i].checked = true;
+		} else {
+			checkboxes_span[i].checked = false;
+		}
+	}
+}
+
+function calculate() {
+	var production_time = document.getElementById("production_time").value;
+	var buildings = document.getElementById("sorted_buildings").innerHTML.split(',');
+	var production = document.getElementById("production").innerHTML.split(',');
+	var boosts = document.getElementById("boosts").innerHTML.split(',');
+
+	var xp = 1000, ruby = 1, item1 = 0, item2 = 0, bt_ram = 1, tr_map = 3;
+	const items = ["Arrows","Fan","Shuriken","Katana","Spikes","Boomerang","Petard","Bomb","Steel","Iron sand","Sushi","Mortar"];
+	var t = "";
+
+	for (i = 0; i < buildings.length; i++) {
+		t+=buildings[i]+' .. ';
+	}
+
+	if (xp % 5 == 0) {
+		ruby = 2;
+	}
+
+	document.getElementById("final_time").innerHTML = t;
+}
+</script>
+
+
+</body>
+</html>
